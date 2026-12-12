@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LongTail Radar — Solana</title>
+<link rel="stylesheet" href="app.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="wordmark">LongTail<span class="thin">Radar</span></span>
+    <span class="tag">Solana</span>
+  </div>
+  <div class="runmeta" id="runmeta">loading…</div>
+</header>
+
+<section class="hero">
+  <h1>The tail, screened before you touch it.</h1>
+  <p class="lede">
+    Every token CoinGecko ranks below the front page, checked twice: GeckoTerminal's on-chain data through
+    the CoinGecko API, and the Solana mint itself through RPC. Authorities, pools, holders, concentration —
+    then one verdict, and the size a position can be without moving price 2%.
+  </p>
+  <div class="stats" id="stats"></div>
+</section>
+
+<section class="controls" id="controls">
+  <input id="search" type="search" placeholder="Search symbol, name or mint…" autocomplete="off" />
+  <div class="chips" id="chips"></div>
+  <label class="sort">Sort
+    <select id="sort">
+      <option value="score">score</option>
+      <option value="depth">pool depth</option>
+      <option value="capacity">2% capacity</option>
+      <option value="cap">market cap</option>
+      <option value="holders">holders</option>
+      <option value="risk">risk first</option>
+    </select>
+  </label>
+</section>
+
+<main>
+  <table class="board">
+    <thead>
+      <tr>
+        <th class="num">#</th>
+        <th>Token</th>
+        <th>Verdict</th>
+        <th class="num">Score</th>
+        <th class="num">Market cap</th>
+        <th class="num">Pool depth</th>
+        <th class="num">Cap / pool</th>
+        <th class="num">Holders</th>
+        <th class="num">Top-10</th>
+        <th>Mint auth.</th>
+        <th class="num">2% position</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="empty" id="empty" hidden>Nothing matches that filter.</p>
+
+  <details class="queued" id="queued">
+    <summary><span id="queuedcount">0</span> tokens outside this run's verification budget</summary>
+    <p class="hint">
+      The gate does not score what nobody verified. These are ordered by market cap only, and every one
+      of them is a verification call away from a verdict — raise <code>shortlist_size</code> in
+      <code>config/policy.json</code> (or run with an Analyst key) to pull them in.
+    </p>
+    <div id="queuedrows" class="queued-grid"></div>
+  </details>
+</main>
+
+<aside class="drawer" id="drawer" hidden>
+  <button class="close" id="close" aria-label="close">×</button>
+  <div id="drawerbody"></div>
+</aside>
+
+<footer>
+  <div class="attrib">
+    Data provided by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko</a> ·
+    On-chain data provided by <a href="https://www.geckoterminal.com" target="_blank" rel="noopener">GeckoTerminal</a> ·
+    cross-checked against Solana mainnet RPC
+  </div>
+  <div class="method" id="method"></div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

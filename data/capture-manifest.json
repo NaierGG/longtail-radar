@@ -1,0 +1,38 @@
+[
+  {
+    "label": "coins/list",
+    "url": "https://api.coingecko.com/api/v3/coins/list?include_platform=true",
+    "fetched_at": "2026-12-12T05:37:40Z",
+    "rows": 20920
+  },
+  {
+    "label": "coins/categories",
+    "url": "https://api.coingecko.com/api/v3/coins/categories",
+    "fetched_at": "2026-12-12T05:38:01Z",
+    "rows": 785
+  },
+  {
+    "label": "coins/markets solana-ecosystem p1",
+    "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250&page=1&price_change_percentage=24h%2C7d%2C30d&sparkline=false&category=solana-ecosystem",
+    "fetched_at": "2026-12-12T05:38:23Z",
+    "rows": 250
+  },
+  {
+    "label": "coins/markets solana-ecosystem p2",
+    "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250&page=2&price_change_percentage=24h%2C7d%2C30d&sparkline=false&category=solana-ecosystem",
+    "fetched_at": "2026-12-12T05:38:44Z",
+    "rows": 250
+  },
+  {
+    "label": "coins/markets solana-meme-coins p1",
+    "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250&page=1&price_change_percentage=24h%2C7d%2C30d&sparkline=false&category=solana-meme-coins",
+    "fetched_at": "2026-12-12T05:39:06Z",
+    "rows": 250
+  },
+  {
+    "label": "search/trending",
+    "url": "https://api.coingecko.com/api/v3/search/trending",
+    "fetched_at": "2026-12-12T05:39:27Z",
+    "rows": 1
+  }
+]

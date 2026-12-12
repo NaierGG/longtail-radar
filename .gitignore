@@ -1,0 +1,22 @@
+# secrets
+.env
+*.pem
+*.key
+
+# the SQLite store is machine state, not source
+data/radar.sqlite3
+data/radar.sqlite3-journal
+
+# generated artefacts (regenerate with `python3 -m radar scan` and `export`)
+out/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# editors / OS
+.DS_Store
+.idea/
+.vscode/
