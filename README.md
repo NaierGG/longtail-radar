@@ -77,10 +77,10 @@ Run of **2026-12-12 06:09 UTC** (the snapshot in `data/cache`, reproducible with
 gate: PASS 38 · WATCH 8 · THIN 46 · TRAP 28 · not screened 226 · cross-check disagreements 0
 ```
 
-It started from 1,500 market rows across CoinGecko's `solana-ecosystem` and `solana-meme-coins`
-boards and set aside 1,109 of them, each with a counted reason: 361 under $25k of daily volume,
-343 dollar pegs and wrapped/RWA wrappers, 230 under $150k of market cap, 5 with no Solana mint,
-4 duplicate tickers.
+It started from 1,334 distinct market rows across CoinGecko's `solana-ecosystem` and
+`solana-meme-coins` boards and set aside 943 of them, each with a counted reason: 361 under $25k of
+daily volume, 343 dollar pegs and wrapped/RWA wrappers, 230 under $150k of market cap, 5 with no
+Solana mint, 4 duplicate tickers.
 
 Top of the board (every figure below is from that run's `out/board.json`):
 
