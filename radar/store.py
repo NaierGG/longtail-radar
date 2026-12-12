@@ -191,6 +191,12 @@ def diff(previous: list[dict], current: list[dict], *, top: int = 30, score_move
                 new_entries.append({"coin_id": row["coin_id"], "symbol": row["symbol"],
                                     "score": row["score"], "rank": row["rank"]})
             continue
+        if row["score"] is None or old["score"] is None:
+            # One side was unscreened: a score move is not defined, only the verdict change is.
+            if old["verdict"] != row["verdict"]:
+                flipped.append({"coin_id": row["coin_id"], "symbol": row["symbol"], "from": old["verdict"],
+                                "to": row["verdict"], "score": row["score"]})
+            continue
         delta = round(row["score"] - old["score"], 1)
         if abs(delta) >= score_move:
             movers.append({"coin_id": row["coin_id"], "symbol": row["symbol"], "from": old["score"],

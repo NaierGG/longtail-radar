@@ -102,10 +102,25 @@ class ScoreTest(unittest.TestCase):
         self.assertGreaterEqual(scored.score, self.policy.pass_score)
         self.assertAlmostEqual(scored.capacity_usd, 8_000, places=0)
 
-    def test_live_mint_authority_is_a_trap_whatever_the_score(self):
+    def test_live_mint_authority_alone_is_a_risk_not_a_trap(self):
+        # A yield token or a bridged asset keeps its authority at the issuer; that is not a rug.
         scored = model.score_token(self.token, self.policy, self.clean_facts(mint_authority="AUTHaddr"))
-        self.assertEqual(scored.verdict, "TRAP")
         self.assertIn("mint_authority_live", {f.code for f in scored.flags})
+        self.assertNotEqual(scored.verdict, "TRAP")
+
+    def test_live_authority_over_concentrated_supply_is_a_trap(self):
+        scored = model.score_token(
+            self.token, self.policy, self.clean_facts(mint_authority="AUTHaddr", top10_share=90.0)
+        )
+        self.assertEqual(scored.verdict, "TRAP")
+        self.assertIn("rug_setup", {f.code for f in scored.flags})
+
+    def test_live_authority_with_a_thin_holder_base_is_a_trap(self):
+        scored = model.score_token(
+            self.token, self.policy, self.clean_facts(mint_authority="AUTHaddr", holders=300)
+        )
+        self.assertEqual(scored.verdict, "TRAP")
+        self.assertIn("rug_setup", {f.code for f in scored.flags})
 
     def test_extreme_concentration_is_a_trap(self):
         scored = model.score_token(self.token, self.policy, self.clean_facts(top10_share=99.0))

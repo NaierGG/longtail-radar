@@ -439,7 +439,16 @@ def score_token(
     if chain is not None and chain.error is None:
         if chain.mint_live:
             penalise(policy.penalty_mint_authority, "mint_authority_live",
-                     "mint authority is still live: the deployer can print more supply", "hard")
+                     "mint authority is still live: the deployer can print more supply")
+            concentrated = chain.top10_share is not None and chain.top10_share >= policy.rug_top10_share
+            thin_holders = chain.holders is not None and chain.holders < policy.rug_holders_below
+            if concentrated or thin_holders:
+                reason = (
+                    f"{chain.top10_share:.0f}% of supply sits in 10 accounts" if concentrated
+                    else f"only {chain.holders:,} holders"
+                )
+                penalise(25.0, "rug_setup",
+                         f"a live mint authority over supply held by few wallets ({reason})", "hard")
         if chain.freeze_live:
             penalise(policy.penalty_freeze_authority, "freeze_authority_live",
                      "freeze authority is still live: holders' token accounts can be frozen", "risk")

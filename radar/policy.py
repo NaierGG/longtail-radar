@@ -27,9 +27,15 @@ class Policy:
         "tusd", "usdd", "usd1", "usdg", "usdy", "usdx", "usd0", "usdg0", "susd", "cusd", "usd+",
         "wsol", "sol", "jitosol", "msol", "bsol", "jsol", "inf", "lst", "hsol", "susde", "susds",
         "wbtc", "weth", "wbeth", "wsteth", "weeth", "jupusd", "usdsol", "solvbtc", "lbtc", "wbtc.e",
+        # fiat tokens and custodied claims (see exclude_name_words for the reason)
+        "brz", "xsgd", "tgbp", "europ", "xaum", "paxg", "xaut", "syrupusdc", "tbil",
     )
+    #: Out of scope, not suspicious: a tokenized equity, ETF, gold or fiat wrapper is custodial by
+    #: design, so "ten accounts hold 99% of supply" and "the issuer can mint" describe the product
+    #: rather than a red flag. Screening them here keeps the gate's verdicts meaningful.
     exclude_name_words: tuple[str, ...] = (
         "wrapped", "staked", "bridged", "tether", "usd coin", "binance-peg",
+        "xstock", "tokenized", "tokenised", "ondo", "pre-ipo", "depositary", "digital gold",
     )
     #: How many mints a run verifies on chain. Each costs two CoinGecko calls and two RPC reads.
     shortlist_size: int = 120
@@ -59,13 +65,13 @@ class Policy:
     impact_capacity_share: float = 0.01
 
     # --- risk penalties (subtracted, floors at 0) ---------------------------
-    penalty_mint_authority: float = 100.0
-    penalty_freeze_authority: float = 25.0
+    penalty_mint_authority: float = 25.0
+    penalty_freeze_authority: float = 15.0
     penalty_top10_high: float = 20.0
     penalty_top10_mid: float = 8.0
-    top10_mid: float = 50.0
-    top10_high: float = 80.0
-    top10_hard: float = 95.0
+    top10_mid: float = 60.0
+    top10_high: float = 85.0
+    top10_hard: float = 97.0
     penalty_dev_holding: float = 15.0
     dev_holding_high: float = 15.0
     penalty_supply_overhang: float = 12.0
@@ -74,11 +80,17 @@ class Policy:
     churn_multiple: float = 20.0     # 24h volume over market cap; past this it is wash-shaped
     penalty_honeypot: float = 100.0
 
+    #: A live mint authority is normal for an issuer-managed token (a yield token, a wrapped asset
+    #: with a bridge program behind it). What is not normal is a live authority over a supply that
+    #: a few accounts already hold — that is the rug configuration, and it is what traps a row.
+    rug_top10_share: float = 85.0
+    rug_holders_below: int = 500
+
     # --- verdicts -----------------------------------------------------------
     pass_score: float = 68.0
     watch_score: float = 45.0
     #: A token carrying any of these is a TRAP whatever its score.
-    hard_flags: tuple[str, ...] = ("mint_authority_live", "honeypot", "concentration_extreme")
+    hard_flags: tuple[str, ...] = ("rug_setup", "honeypot", "concentration_extreme")
 
     extra: dict = field(default_factory=dict)
 

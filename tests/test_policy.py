@@ -12,7 +12,8 @@ class PolicyTest(unittest.TestCase):
     def test_defaults_are_the_demo_values(self):
         policy = Policy()
         self.assertEqual(policy.pass_score, 68.0)
-        self.assertIn("mint_authority_live", policy.hard_flags)
+        self.assertIn("rug_setup", policy.hard_flags)
+        self.assertNotIn("mint_authority_live", policy.hard_flags)  # live authority alone is a risk
         self.assertGreater(policy.w_safety, policy.w_market)
 
     def test_config_overrides_a_threshold(self):

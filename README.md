@@ -68,9 +68,14 @@ and get figures it can cite, with the run time attached.
 Run of **2026-12-12 06:09 UTC** (the snapshot in `data/cache`, reproducible with `--offline`):
 
 ```
-559 tokens screened · 505 in the long tail · 120 verified on chain
-gate: PASS 25 · WATCH 6 · THIN 8 · TRAP 81 · not screened 385 · cross-check disagreements 0
+391 tokens screened · 346 in the long tail · 120 verified on chain
+gate: PASS 38 · WATCH 8 · THIN 46 · TRAP 28 · not screened 226 · cross-check disagreements 0
 ```
+
+It started from 1,500 market rows across CoinGecko's `solana-ecosystem` and `solana-meme-coins`
+boards and set aside 1,109 of them, each with a counted reason: 361 under $25k of daily volume,
+343 dollar pegs and wrapped/RWA wrappers, 230 under $150k of market cap, 5 with no Solana mint,
+4 duplicate tickers.
 
 Top of the board (every figure below is from that run's `out/board.json`):
 
@@ -78,15 +83,16 @@ Top of the board (every figure below is from that run's `out/board.json`):
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | STONK | PASS | 95.1 | $41.38M | $2.46M | 16.8x | 117,898 | 21% | revoked | $24,640 |
 | 2 | POPCAT | PASS | 92.3 | $24.51M | $4.10M | 6.0x | 137,124 | 42% | revoked | $41,032 |
-| 3 | TROLL | PASS | 91.1 | $19.62M | $1.04M | 18.8x | 68,780 | 30% | revoked | $10,428 |
-| 4 | FARTCOIN | PASS | 89.8 | $55.77M | $4.18M | 13.3x | 187,869 | 32% | revoked | $41,823 |
+| 3 | GRIFFAIN | PASS | 92.3 | $8.35M | $0.88M | 9.5x | 50,516 | 54% | revoked | $8,833 |
+| 4 | ANSEM | PASS | 92.0 | $7.77M | $0.58M | 13.4x | 152,760 | 60% | revoked | $5,816 |
+| 5 | TROLL | PASS | 91.1 | $19.62M | $1.04M | 18.8x | 68,780 | 30% | revoked | $10,428 |
 
 And the other half of the job — what it caught, with the reason:
 
 ```
-$BABYDOGE  the top 10 token accounts hold 100% of supply                     ($38.9M cap)
-$DOG       top 10 hold 98% · market cap is 1,319x the pool reserves           ($62.6M cap, $47k in pools)
-$SYRUPUSDC mint authority still live · freeze authority still live            ($608M cap, $2.3M in pools)
+$BABYDOGE  the top 10 token accounts hold 100% of supply                      ($38.9M cap, $96k in pools)
+$DOG       top 10 hold 98% · market cap is 1,319x the pool reserves            ($62.6M cap, $47k in pools)
+$RIF       live mint authority over supply in 10 accounts, 6 holders          ($37.8M cap, no pool)
 ```
 
 Screenshots: [`screenshots/`](screenshots) — the board, a token's drawer, and the trap filter.
@@ -108,9 +114,15 @@ so a key-less run is scored on what it has rather than on a zero it invented.
 | authenticity | 15 | GeckoTerminal GT score, verified metadata, socials |
 | market | 10 | volume against the pool it trades in, and direction |
 
-Penalties (subtract): mint authority live **−100 and a hard TRAP**, freeze authority −25, top-10
-≥ 95% → hard TRAP, ≥ 80% → −20, ≥ 50% → −8, deployer holds ≥ 15% → −15, FDV ≥ 5x circulating
-→ −12, 24h volume ≥ 20x market cap → −12.
+Penalties (subtract): mint authority live **−25**, freeze authority −15, top-10 ≥ 85% → −20,
+≥ 60% → −8, deployer holds ≥ 15% → −15, FDV ≥ 5x circulating → −12, 24h volume ≥ 20x market cap
+→ −12, market cap ≥ 500x pool reserves → −10.
+
+Three things are hard flags, whatever the score: `honeypot`, `concentration_extreme` (top-10 ≥ 97%),
+and `rug_setup` — **a live mint authority over supply held by few wallets** (top-10 ≥ 85%, or fewer
+than 500 holders). A live authority on its own is not a rug: a yield token or a bridged asset keeps
+its authority at the issuer, and calling those traps would be the naive read. The trap is the
+combination, and the row prints which half of it fired.
 
 Verdicts: `PASS ≥ 68`, `WATCH ≥ 45`, `THIN` below that, `TRAP` for any hard flag.
 **A token nobody verified is not a result**: it gets `UNVERIFIED`, no score, and sits in a
