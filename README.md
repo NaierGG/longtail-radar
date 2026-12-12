@@ -28,7 +28,7 @@ Three commands, no API key, no network — the repository ships the captured res
 below was built from:
 
 ```bash
-python3 -m radar scan --offline          # 559 tokens → 505 tail → 120 verified, from data/cache
+python3 -m radar scan --offline          # 391 tokens → 346 tail → 120 verified, from data/cache
 python3 -m radar export                  # one self-contained HTML at out/index.html
 python3 -m radar serve --port 8787       # dashboard + JSON API at http://127.0.0.1:8787
 ```
@@ -135,7 +135,7 @@ combination, and the row prints which half of it fired.
 
 Verdicts: `PASS ≥ 68`, `WATCH ≥ 45`, `THIN` below that, `TRAP` for any hard flag.
 **A token nobody verified is not a result**: it gets `UNVERIFIED`, no score, and sits in a
-separate queue — 385 of the 505 tail tokens in the run above, each one verification call away.
+separate queue — 226 of the 346 tail tokens in the run above, each one verification call away.
 
 ### Why there is no fair-value number
 
@@ -146,8 +146,8 @@ was printed:
 ```
 $ python3 -m radar research
 | anchor          | n   | slope b | R²    | median error | verdict |
-| 24h volume      | 559 | 0.703   | 0.464 | 2.59x        | rejected — a size effect: small caps trade more, they are not thereby cheap |
-| pool liquidity  | 104 | 0.027   | 0.011 | 1.77x        | rejected — market cap per dollar of liquidity spans three orders of magnitude |
+| 24h volume      | 391 | 0.696   | 0.507 | 2.58x        | rejected — a size effect: small caps trade more, they are not thereby cheap |
+| pool liquidity  | 117 | 0.027   | 0.009 | 1.97x        | rejected — market cap per dollar of liquidity spans three orders of magnitude |
 ```
 
 A number like "$POPPY is worth 13x its cap" would have been invented, and the track's one rule is

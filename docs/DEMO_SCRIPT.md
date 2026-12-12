@@ -13,8 +13,8 @@ screen in the run it comes from; nothing is read out that the board does not sho
 
 Open `out/index.html` (or `http://127.0.0.1:8787`).
 
-- Point at the stat strip: **559 tokens screened · 505 in the tail · 120 verified on chain · 25 pass · 81 traps**.
-- "One run. CoinGecko's Solana boards, every token below rank 300 of 20,920 — 505 of them — and 120
+- Point at the stat strip: **391 tokens screened · 346 in the tail · 120 verified on chain · 38 pass · 28 traps**.
+- "One run. CoinGecko's Solana boards, every token below rank 300 of 20,920 — 346 of them — and 120
   verified mint by mint."
 
 ## 0:50–1:30 — a token that passed
@@ -33,7 +33,7 @@ Click the first row (STONK).
 Close the drawer. Click the **traps** chip, open the first row.
 
 > "Ten accounts hold 100% of supply. Market cap $38.9M, pools $96,000. The gate does not score it;
-> it stops at a hard flag. 81 rows in this run ended here, each with the reason printed."
+> it stops at a hard flag. 28 rows in this run ended here, each with the reason printed."
 
 ## 2:00–2:30 — it remembers, and it works for agents
 

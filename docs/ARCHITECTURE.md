@@ -10,7 +10,7 @@ CoinGecko  coins/list ──► id → Solana mint
                      │
                      ▼
               build_universe()            drop pegs, dust, dead markets, duplicate tickers
-                     │                     keep 559 of 1,500 rows; every drop counted with a reason
+                     │                     keep 391 of 1,334 rows; every drop counted with a reason
                      ▼
               shortlist_mints()           the tail, biggest markets first (policy.shortlist_size = 120)
                      │                     market cap order on purpose: choosing by score would mean
@@ -42,7 +42,7 @@ is read as *live* and carries the disagreement. Refusing to average the two is t
 
 **The gate does not score what nobody verified.** A market-only score for an unverified token would
 look like a result and isn't; those rows get `UNVERIFIED` and a separate queue. The board's claim
-("25 passed") is then exact rather than approximate.
+("38 passed") is then exact rather than approximate.
 
 **Renormalisation over imputation.** A term with no data is dropped and the weights renormalise.
 A key-less run is scored on safety + market only, which is honest about how thin the evidence is,
