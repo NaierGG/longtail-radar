@@ -55,6 +55,7 @@ class RunSummary:
     tail: int
     verified: int
     report_path: str | None
+    policy_json: str = "{}"
 
 
 class Store:
@@ -141,6 +142,7 @@ class Store:
             tail=row["tail"],
             verified=row["verified"],
             report_path=row["report_path"],
+            policy_json=row["policy_json"],
         ) if row else None
 
     def rows_for(self, run_id: int, limit: int | None = None) -> list[dict]:

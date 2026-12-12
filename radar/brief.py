@@ -170,6 +170,10 @@ def render(report: dict) -> str:
             wrote = True
         if not wrote:
             out.append("Nothing moved past the policy's thresholds.")
+        if changes.get("policy_changed"):
+            out.append("")
+            out.append("**The policy changed between these two runs**, so a verdict that moved may be "
+                       "the setting rather than the token.")
         out.append("")
 
     if distribution.get("reserve_usd") or distribution.get("cap_to_reserve"):

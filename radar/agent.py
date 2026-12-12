@@ -164,6 +164,12 @@ class Radar:
             previous_run = self.store.last_run()
             previous_rows = self.store.rows_for(previous_run.run_id) if previous_run else []
             report["changes"] = diff(previous_rows, rows)
+            if previous_run is not None:
+                try:
+                    previous_policy = json.loads(previous_run.policy_json or "{}")
+                except ValueError:
+                    previous_policy = {}
+                report["changes"]["policy_changed"] = previous_policy != self.policy.as_dict()
             report["run_id"] = self.store.save_run(report, rows)
         else:
             report["run_id"] = None
