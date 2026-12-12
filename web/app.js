@@ -93,7 +93,7 @@
 
   function sortRows(rows) {
     const key = {
-      score: (r) => [-(r.score === null ? -1 : r.score)],
+      score: (r) => [-(r.score === null ? -1 : r.score), r.rank],
       depth: (r) => [-(r.onchain.reserve_usd || 0)],
       capacity: (r) => [-(r.capacity_usd || 0)],
       cap: (r) => [-r.market_cap],
@@ -119,7 +119,9 @@
           '<tr class="row" data-id="' + esc(r.coin_id) + '">' +
           '<td class="num rank">' + r.rank + "</td>" +
           '<td><div class="tok">' + (r.image ? '<img src="' + esc(r.image) + '" alt="" loading="lazy" />' : "") +
-            '<div><div class="sym">' + esc(r.symbol) + "</div><div class=\"nm\">" + esc(r.name) + "</div></div></div></td>" +
+            '<div><div class="sym">' + esc(r.symbol) + "</div>" +
+            (r.name.toLowerCase() === r.symbol.toLowerCase() ? "" : '<div class="nm">' + esc(r.name) + "</div>") +
+            "</div></div></td>" +
           '<td><span class="pill ' + r.verdict + '">' + r.verdict + "</span></td>" +
           '<td class="num"><span class="score">' + (r.trending ? '<span class="dim" title="on CoinGecko trending">▲</span>' : "") +
             '<span class="bar" style="--p:' + bar + '%"></span><span class="n">' + score + "</span></span></td>" +
