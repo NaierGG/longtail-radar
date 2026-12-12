@@ -45,6 +45,11 @@ python3 -m radar research                # re-run the valuation-anchor test (see
 `scan` writes `out/board.json` (machine), `out/brief.md` (the agent's brief) and `out/index.html`
 (the board as one file). Nothing else is needed to reproduce it.
 
+**Verified**: `python3 -m radar scan --offline` with no API key and no network produces the same
+board as the live run — 346 rows, every rank, verdict, score, cap/pool ratio and holder count
+identical. The shipped cache holds the on-chain answers too, so the gate speaks in a key-less run
+instead of going quiet.
+
 ### Run it on a schedule
 
 ```bash
@@ -95,7 +100,11 @@ $DOG       top 10 hold 98% · market cap is 1,319x the pool reserves            
 $RIF       live mint authority over supply in 10 accounts, 6 holders          ($37.8M cap, no pool)
 ```
 
-Screenshots: [`screenshots/`](screenshots) — the board, a token's drawer, and the trap filter.
+![The board](screenshots/1-board.png)
+
+| a token's drawer | the trap filter |
+|---|---|
+| ![Drawer](screenshots/2-drawer.png) | ![Traps](screenshots/3-traps.png) |
 
 ---
 

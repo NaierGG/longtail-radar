@@ -46,6 +46,7 @@ def build_radar(args, offline: bool = False) -> Radar:
         endpoint=os.environ.get("SOLANA_RPC_URL", "https://api.mainnet-beta.solana.com"),
         cache_dir=cache_dir / "solana",
         ttl=float(args.chain_ttl),
+        offline=offline,
     )
     policy = Policy.load(args.policy)
     store = Store(db_path)
@@ -54,7 +55,9 @@ def build_radar(args, offline: bool = False) -> Radar:
         policy=policy,
         rpc=rpc,
         store=store,
-        use_onchain_api=not args.no_onchain_api and key is not None,
+        # Without a key the onchain endpoints answer 401 live — but the repository ships their
+        # captured answers, so a key-less run still replays them instead of skipping the gate.
+        use_onchain_api=not args.no_onchain_api,
     )
 
 
@@ -212,39 +215,51 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-chain", action="store_true", help="skip the Solana RPC cross-check")
     parser.add_argument("--no-onchain-api", action="store_true", help="skip GeckoTerminal token info")
     parser.add_argument("--chain-ttl", default="3600", help="seconds a chain read stays cached")
+
+    # The same switches are accepted after the command (`radar scan --offline`), which is how the
+    # README writes them; SUPPRESS keeps a top-level value from being overwritten by the default.
+    shared = argparse.ArgumentParser(add_help=False)
+    shared.add_argument("--data-dir", default=argparse.SUPPRESS)
+    shared.add_argument("--out-dir", default=argparse.SUPPRESS)
+    shared.add_argument("--policy", default=argparse.SUPPRESS)
+    shared.add_argument("--offline", action="store_true", default=argparse.SUPPRESS)
+    shared.add_argument("--no-chain", action="store_true", default=argparse.SUPPRESS)
+    shared.add_argument("--no-onchain-api", action="store_true", default=argparse.SUPPRESS)
+    shared.add_argument("--chain-ttl", default=argparse.SUPPRESS)
+
     sub = parser.add_subparsers(dest="command", required=True)
 
-    scan = sub.add_parser("scan", help="run one screening cycle")
+    scan = sub.add_parser("scan", parents=[shared], help="run one screening cycle")
     scan.add_argument("--pages", type=int, default=0, help="how many market pages (default: all in DEFAULT_SLICES)")
     scan.add_argument("--shortlist", type=int, default=None)
     scan.set_defaults(func=cmd_scan)
 
-    research_parser = sub.add_parser("research", help="test the valuation anchors on the tail's own data")
+    research_parser = sub.add_parser("research", parents=[shared], help="test the valuation anchors on the tail's own data")
     research_parser.add_argument("--pages", type=int, default=0)
     research_parser.set_defaults(func=cmd_research)
 
-    memo = sub.add_parser("memo", help="everything known about one token")
+    memo = sub.add_parser("memo", parents=[shared], help="everything known about one token")
     memo.add_argument("token")
     memo.set_defaults(func=cmd_memo)
 
-    export_parser = sub.add_parser("export", help="one self-contained HTML of the last board")
+    export_parser = sub.add_parser("export", parents=[shared], help="one self-contained HTML of the last board")
     export_parser.set_defaults(func=cmd_export)
 
-    status = sub.add_parser("status", help="what the last run said")
+    status = sub.add_parser("status", parents=[shared], help="what the last run said")
     status.set_defaults(func=cmd_status)
 
-    serve_parser = sub.add_parser("serve", help="dashboard + JSON API")
+    serve_parser = sub.add_parser("serve", parents=[shared], help="dashboard + JSON API")
     serve_parser.add_argument("--host", default="127.0.0.1")
     serve_parser.add_argument("--port", type=int, default=8787)
     serve_parser.set_defaults(func=cmd_serve)
 
-    loop = sub.add_parser("loop", help="scan on an interval")
+    loop = sub.add_parser("loop", parents=[shared], help="scan on an interval")
     loop.add_argument("--interval", type=float, default=3600.0)
     loop.add_argument("--pages", type=int, default=0)
     loop.add_argument("--shortlist", type=int, default=None)
     loop.set_defaults(func=cmd_loop)
 
-    mcp = sub.add_parser("mcp", help="MCP server over stdio")
+    mcp = sub.add_parser("mcp", parents=[shared], help="MCP server over stdio")
     mcp.set_defaults(func=cmd_mcp)
 
     args = parser.parse_args(argv)

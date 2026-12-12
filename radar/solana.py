@@ -86,6 +86,7 @@ class Solana:
         timeout: float = 20.0,
         min_interval: float = 0.25,
         max_retries: int = 3,
+        offline: bool = False,
     ) -> None:
         self.endpoint = endpoint
         self.cache_dir = Path(cache_dir) if cache_dir else None
@@ -93,6 +94,7 @@ class Solana:
         self.timeout = timeout
         self.min_interval = min_interval
         self.max_retries = max_retries
+        self.offline = offline
         self._last = 0.0
         self.requests = 0
         self.cache_hits = 0
@@ -131,6 +133,8 @@ class Solana:
         cached = self._read(method, params)
         if cached is not None:
             return cached
+        if self.offline:
+            raise RpcUnavailable(f"{method}: offline and not in the chain cache")
         body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
         last: Exception | None = None
         for attempt in range(self.max_retries):
